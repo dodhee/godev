@@ -1,0 +1,206 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Button from '~/components/ui/Button.astro';
+
+// SEO Schema Component
+import FAQPageSchema from '~/components/seo/FAQPageSchema.astro';
+
+const metadata = {
+  title: 'TutupBuku Kit 2026 — Template Tutup Buku Akhir Tahun UMKM',
+  description:
+    'Template tutup buku akhir tahun UMKM: checklist 7 langkah, rekonsiliasi bank & e-wallet, stok opname, laba-rugi otomatis, kalkulator PPh Final 0,5%. Rp129.000 sekali bayar.',
+};
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'TutupBuku Kit 2026',
+  description:
+    'Template Google Sheets + Apps Script buat pemilik UMKM tutup buku akhir tahun: checklist 7 langkah, rekonsiliasi bank & e-wallet, stok opname 31 Des, laba-rugi otomatis, dan kalkulator PPh Final 0,5% (PP 20/2026).',
+  url: 'https://godev.biz.id/produk/tutupbuku-kit-2026/',
+  brand: {
+    '@type': 'Brand',
+    name: 'GoDev',
+  },
+  offers: {
+    '@type': 'Offer',
+    url: 'https://godev.biz.id/produk/tutupbuku-kit-2026/',
+    priceCurrency: 'IDR',
+    price: 129000,
+    availability: 'https://schema.org/InStock',
+  },
+};
+
+const faqItems = [
+  {
+    question: 'Apakah saya harus bisa coding?',
+    answer:
+      'Tidak. TutupBuku Kit tinggal isi: sel kuning diisi dengan angka usahamu, sel abu-abu terhitung otomatis. Script pendampingnya pun tinggal tempel, panduannya ada di dalam paket.',
+  },
+  {
+    question: 'Apakah bisa dipakai di Excel?',
+    answer:
+      'Bisa. File utamanya .xlsx, jadi jalan di Excel, LibreOffice, maupun Google Sheets. Menu TutupBuku (cek progres dan kunci periode) hanya jalan di Google Sheets.',
+  },
+  {
+    question: 'Bagaimana cara bayarnya?',
+    answer:
+      'Klik tombol beli di halaman ini, kamu akan diarahkan ke Lynk.id GoDev. Setelah pembayaran berhasil, file ZIP berisi template, script, dan panduan langsung bisa diunduh. Kalau ada kendala, hubungi kami via WhatsApp.',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- JSON-LD Product -->
+  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  <FAQPageSchema faqs={faqItems} />
+
+  <!-- Hero Section -->
+  <Hero>
+    <Fragment slot="title">
+      Tutup Buku 2026, <br class="hidden sm:inline" />
+      <span class="text-godev-primary">Beres Sebelum Tahun Baru.</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      <span class="font-normal">
+        Template Google Sheets + Apps Script buat pemilik UMKM. Tutup buku akhir tahun tanpa pusing,
+        tanpa perlu ngoding — <span class="font-semibold">Rp129.000 sekali bayar.</span>
+      </span>
+    </Fragment>
+  </Hero>
+
+  <!-- Harga & CTA Beli -->
+  <div class="px-4 py-6 mx-auto max-w-4xl">
+    <div class="glass-card-md text-center p-8">
+      <p class="text-sm font-semibold tracking-wide text-muted uppercase">TutupBuku Kit 2026</p>
+      <p class="mt-2 text-5xl font-bold tracking-tight dark:text-white">Rp129.000</p>
+      <p class="mt-1 text-muted">sekali bayar, file langsung dipakai</p>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <Button
+          variant="primary"
+          text="Beli Sekarang di Lynk.id"
+          href="https://lynk.id/godevbiz"
+          target="_blank"
+          icon="tabler:shopping-cart"
+        />
+        <Button
+          variant="secondary"
+          text="Tanya Dulu via WhatsApp"
+          href="https://wa.me/6281234796567?text=Halo%20GoDev%2C%20saya%20mau%20tanya%20soal%20TutupBuku%20Kit%202026."
+          target="_blank"
+          icon="tabler:brand-whatsapp"
+        />
+      </div>
+      <p class="mt-4 text-sm text-muted">
+        Yang kamu dapatkan: file template .xlsx (6 sheet) + file script .gs + panduan cara pakai.
+        <br />
+        Tenggat tutup buku: <span class="font-semibold">31 Desember 2026</span>.
+      </p>
+    </div>
+  </div>
+
+  <!-- 5 Fitur Utama -->
+  <Content
+    title="Isi TutupBuku Kit 2026"
+    subtitle="Lima bagian yang saling nyambung — kerjakan berurutan dari sheet 1 sampai 5."
+    items={[
+      {
+        title: 'Checklist 7 Langkah Tutup Buku',
+        description:
+          'Kumpulin bukti transaksi Jan–Nov, tagih piutang, stok opname, rekonsiliasi, catat utang supplier, laba-rugi, kunci periode. Progres kehitung otomatis.',
+      },
+      {
+        title: 'Rekonsiliasi Bank & E-Wallet',
+        description:
+          'Cocokkan catatan kas dengan saldo asli bank dan e-wallet. Selisih langsung ketahuan, status COCOK atau CEK LAGI muncul sendiri.',
+      },
+      {
+        title: 'Stok Opname 31 Des',
+        description:
+          'Hitung barang di akhir tahun. Nilai stok akhir kehitung otomatis dan langsung masuk ke perhitungan laba-rugi.',
+      },
+      {
+        title: 'Laba-Rugi Otomatis',
+        description:
+          'Pendapatan, HPP, dan biaya operasional tinggal isi. Laba/rugi bersih dan margin kehitung sendiri — tanpa rumus manual.',
+      },
+      {
+        title: 'Kalkulator PPh Final 0,5% (PP 20/2026)',
+        description:
+          'Isi omzet per bulan, pilih Orang Pribadi atau Badan Usaha. Batas bebas Rp500 jt untuk Orang Pribadi sudah diperhitungkan otomatis.',
+      },
+    ]}
+  />
+
+  <!-- Cara Pakai 3 Langkah -->
+  <Content
+    isReversed
+    isAfterContent
+    title="Cara Pakai — 3 Langkah"
+    items={[
+      {
+        title: '1. Beli & Unduh',
+        description: 'Klik tombol beli di halaman ini, bayar di Lynk.id, unduh file ZIP-nya.',
+      },
+      {
+        title: '2. Buka di Google Sheets',
+        description:
+          'Upload file .xlsx ke Google Drive, buka di Sheets, pasang script pendamping (2 menit, panduannya ada di paket).',
+      },
+      {
+        title: '3. Isi Berurutan',
+        description:
+          'Kerjakan sheet 1 sampai 5. Sel kuning diisi dengan angka usahamu, sel abu-abu jangan diubah karena itu rumus otomatis.',
+      },
+    ]}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Gampang Dipakai</h3>
+      <p class="text-muted">
+        Dibuat untuk pemilik usaha yang tidak mau pusing soal akuntansi. Kalau bisa isi tabel, kamu bisa pakai kit
+        ini.
+      </p>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-godev-primary/5 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- FAQ -->
+  <FAQs
+    title="Pertanyaan yang Sering Ditanya"
+    items={faqItems.map((item) => ({
+      title: item.question,
+      description: item.answer,
+    }))}
+    columns={1}
+  />
+
+  <!-- CTA Final -->
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Beli TutupBuku Kit 2026 — Rp129.000',
+        href: 'https://lynk.id/godevbiz',
+        target: '_blank',
+        icon: 'tabler:shopping-cart',
+      },
+    ]}
+  >
+    <Fragment slot="title">
+      Jangan Tunggu 31 Desember. <br class="hidden sm:inline" />
+      <span class="text-godev-accent">Bereskan Sekarang.</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Tutup buku akhir tahun lebih tenang kalau angkanya sudah rapi dari sekarang.
+    </Fragment>
+  </CallToAction>
+</Layout>

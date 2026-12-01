@@ -84,7 +84,7 @@ export const faqItems: FAQItem[] = [
   {
     category: 'Support & Maintenance',
     question: 'Kalau staff saya resign, bisa training staff baru tidak?',
-    answer: 'Bisa! Untuk pelanggan Paket Terima Beres, 1x training untuk staff baru gratis (dalam 6 bulan pertama). Setelah itu, training tambahan Rp 200.000/session (1-2 jam). Atau bisa subscribe Paket Tenang yang include unlimited training. Bonus: kami selalu kasih video tutorial dan SOP tertulis, jadi onboarding staff baru bisa lebih mandiri.'
+    answer: 'Bisa! Untuk pelanggan Paket Terima Beres, 1x training untuk staff baru gratis (dalam 6 bulan pertama). Setelah itu, training tambahan Rp 200.000/session (1-2 jam). Bonus: kami selalu kasih video tutorial dan SOP tertulis, jadi onboarding staff baru bisa lebih mandiri.'
   },
   {
     category: 'Support & Maintenance',
